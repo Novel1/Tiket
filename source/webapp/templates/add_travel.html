@@ -1,0 +1,79 @@
+{% extends 'base.html' %}
+{% block content %}
+<style>
+    .travel-container {
+        max-width: 500px;
+        margin: 50px auto;
+        background: #fff;
+        padding: 25px 30px;
+        border-radius: 12px;
+        box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+        font-family: Arial, sans-serif;
+    }
+
+    .travel-container h2 {
+        text-align: center;
+        margin-bottom: 20px;
+        color: #333;
+    }
+
+    .travel-container form p {
+        margin-bottom: 15px;
+    }
+
+    .travel-container label {
+        display: block;
+        font-weight: bold;
+        margin-bottom: 6px;
+        color: #555;
+    }
+
+    .travel-container input,
+    .travel-container select,
+    .travel-container textarea {
+        width: 100%;
+        padding: 10px;
+        border-radius: 6px;
+        border: 1px solid #ccc;
+        transition: border-color 0.3s;
+    }
+
+    .travel-container input:focus,
+    .travel-container select:focus,
+    .travel-container textarea:focus {
+        border-color: #4a90e2;
+        outline: none;
+    }
+
+    .travel-container button {
+        display: block;
+        width: 100%;
+        background: #4a90e2;
+        color: white;
+        padding: 12px;
+        border: none;
+        border-radius: 6px;
+        font-size: 16px;
+        font-weight: bold;
+        cursor: pointer;
+        transition: background 0.3s, transform 0.1s;
+    }
+
+    .travel-container button:hover {
+        background: #357ab8;
+    }
+
+    .travel-container button:active {
+        transform: scale(0.98);
+    }
+</style>
+
+<div class="travel-container">
+    <h2>Добавить путешествие</h2>
+    <form method="post" enctype="multipart/form-data">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit">Сохранить</button>
+    </form>
+</div>
+{% endblock %}

@@ -1,0 +1,45 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="auth-bg d-flex justify-content-center align-items-start py-4">
+    <div class="auth-card shadow-lg" style="max-width: 900px; width: 100%;">
+        <h2 class="mb-4 text-primary text-center">Путешествия других пользователей</h2>
+        {% if travels %}
+            <div class="row row-cols-1 row-cols-md-2 g-4">
+                {% for travel in travels %}
+                    <div class="col">
+                        <div class="card h-100">
+                            {% if travel.photo %}
+                                <img src="{{ travel.photo.url }}" class="card-img-top" alt="Фото поездки">
+                            {% endif %}
+                            <div class="card-body">
+                                <h5 class="card-title">{{ travel.title }}</h5>
+                                <h6 class="card-subtitle mb-2 text-muted">
+                                    Пользователь: {{ travel.user.username }}<br>
+                                    Даты: {{ travel.date_start }} — {{ travel.date_end|default:"..." }}
+                                </h6>
+                                <p class="card-text">{{ travel.description|truncatewords:30 }}</p>
+                                {% if travel.location %}
+                                    <p><strong>Местоположение:</strong> {{ travel.location }}</p>
+                                {% endif %}
+                                {% if travel.cost %}
+                                    <p><strong>Стоимость:</strong> {{ travel.cost }} тг</p>
+                                {% endif %}
+                                <p>
+                                    <strong>Оценки:</strong>
+                                    Удобство: {{ travel.rating_mobility|default:"—" }},
+                                    Безопасность: {{ travel.rating_safety|default:"—" }},
+                                    Населенность: {{ travel.rating_crowd|default:"—" }},
+                                    Растительность: {{ travel.rating_vegetation|default:"—" }}
+                                </p>
+                            </div>
+                        </div>
+                    </div>
+                {% endfor %}
+            </div>
+        {% else %}
+            <p class="text-center">Путешествий других пользователей пока нет.</p>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

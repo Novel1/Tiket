@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="auth-bg d-flex flex-column justify-content-center align-items-center" style="min-height: 80vh;">
+    <div class="auth-card shadow-lg text-center" style="max-width: 500px; width: 100%;">
+        <h1 class="mb-4 text-primary">Добро пожаловать в Travel Diary!</h1>
+
+        {% if user.is_authenticated %}
+            <p class="mb-4">Привет, {{ user.username }}! Выберите действие:</p>
+            <div class="d-grid gap-3">
+                <a href="{% url 'travel_list' %}" class="btn btn-primary btn-lg">Мои путешествия</a>
+                <a href="{% url 'others_travel_list' %}" class="btn btn-primary btn-lg">Путешествия других пользователей</a>
+                <a href="{% url 'logout' %}" class="btn btn-outline-danger btn-lg">Выйти</a>
+            </div>
+        {% else %}
+            <p class="mb-4">Пожалуйста, войдите или зарегистрируйтесь, чтобы начать пользоваться сервисом.</p>
+            <div class="d-grid gap-3">
+                <a href="{% url 'login' %}" class="btn btn-primary btn-lg">Войти</a>
+                <a href="{% url 'register' %}" class="btn btn-outline-primary btn-lg">Зарегистрироваться</a>
+            </div>
+        {% endif %}
+    </div>
+</div>
+{% endblock %}
